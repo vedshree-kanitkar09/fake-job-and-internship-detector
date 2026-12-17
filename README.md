@@ -19,12 +19,12 @@ Frontend: HTML, CSS, JavaScript · Backend: Python, Flask, PyMongo · Database: 
    pip install -r requirements.txt
    ```
 3. (Recommended) Download `fake_job_postings.csv` from Kaggle ("Real or Fake Job Posting Prediction" / EMSCAD) into `dataset/`.
-   Without it, a small included sample dataset is used.
-4. Train the model (prints Accuracy, Precision, Recall, F1-score):
+4. 
+5. Train the model (prints Accuracy, Precision, Recall, F1-score):
    ```
    python train_model.py
    ```
-5. Run: `python app.py` and open http://127.0.0.1:5000
+6. Run: `python app.py` and open http://127.0.0.1:5000
 
 ## MongoDB collections (database `fake_job_detector`)
 - `users`: name, email (unique), password (hash), created_at
