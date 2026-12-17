@@ -1,0 +1,47 @@
+{% extends 'base.html' %}{% block title %}Dashboard{% endblock %}{% block
+content %}
+<h1>Welcome, {{ session.name }} </h1>
+<p class="muted">Check any job or internship posting before you apply.</p>
+<div class="stats">
+  <div class="stat"><b>{{total}}</b><span>Total Checks</span></div>
+  <div class="stat good"><b>{{genuine}}</b><span>Likely Genuine</span></div>
+  <div class="stat bad"><b>{{fake}}</b><span>Potentially Fraudulent</span></div>
+</div>
+<div class="menu-grid">
+  <a class="tile" href="{{ url_for('analyze') }}"
+    >🔍<b>Check a Job</b><span>Analyse a new posting</span></a
+  >
+  <a class="tile" href="{{ url_for('history_page') }}"
+    >📜<b>History</b><span>View past results</span></a
+  >
+  <a class="tile" href="{{ url_for('account') }}"
+    >👤<b>Account</b><span>Manage your profile</span></a
+  >
+</div>
+<h2>Recent Checks</h2>
+{% if recent %}
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Company</th>
+    <th>Result</th>
+    <th>Risk</th>
+    <th></th>
+  </tr>
+  {% for r in recent %}
+  <tr>
+    <td>{{r.title}}</td>
+    <td>{{r.company or '-'}}</td>
+    <td>
+      <span class="tag {{ 'bad' if r.label!='Likely Genuine' else 'good' }}"
+        >{{r.label}}</span
+      >
+    </td>
+    <td>{{r.risk_score}}%</td>
+    <td><a href="{{ url_for('result', rid=r._id) }}">View</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">No checks yet.</p>
+{% endif %}{% endblock %}

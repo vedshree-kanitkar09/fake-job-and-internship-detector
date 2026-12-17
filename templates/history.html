@@ -1,0 +1,42 @@
+{% extends 'base.html' %}{% block title %}History{% endblock %}{% block content
+%}
+<h1>Analysis History</h1>
+<input id="search" placeholder="Search by title or company..." class="search" />
+{% if records %}
+<table id="histTable">
+  <tr>
+    <th>Date</th>
+    <th>Title</th>
+    <th>Company</th>
+    <th>Result</th>
+    <th>Risk</th>
+    <th></th>
+  </tr>
+  {% for r in records %}
+  <tr>
+    <td>{{ r.created_at.strftime('%d %b %Y %H:%M') }}</td>
+    <td>{{r.title}}</td>
+    <td>{{r.company or '-'}}</td>
+    <td>
+      <span class="tag {{ 'bad' if r.label!='Likely Genuine' else 'good' }}"
+        >{{r.label}}</span
+      >
+    </td>
+    <td>{{r.risk_score}}%</td>
+    <td>
+      <a href="{{ url_for('result', rid=r._id) }}">View</a>
+      <form
+        method="post"
+        action="{{ url_for('delete_record', rid=r._id) }}"
+        class="inline"
+        data-confirm="Delete this record?"
+      >
+        <button class="link">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">No history yet.</p>
+{% endif %}{% endblock %}

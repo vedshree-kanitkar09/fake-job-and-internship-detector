@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Result{% endblock %}
+{% block content %}
+<h1>Analysis Result</h1>
+<div
+  class="card wide result {{ 'bad' if r.label!='Likely Genuine' else 'good' }}"
+>
+  <div class="verdict">
+    {{ '⚠️' if r.label!='Likely Genuine' else '✅' }} <span>{{ r.label }}</span>
+  </div>
+  <div class="meter">
+    <div class="fill" style="width: {{r.risk_score}}%"></div>
+  </div>
+  <p>
+    <b>Risk score:</b> {{r.risk_score}}% ({{r.risk_level}} risk) &nbsp; | &nbsp;
+    <b>ML fraud probability:</b> {{r.ml_probability}}%
+  </p>
+  <p>
+    <b>{{r.title}}</b> — {{r.company or 'Company not given'}} · {{r.job_type}} ·
+    {{r.salary or 'Salary not given'}}
+  </p>
+  <h3>Suspicious Indicators</h3>
+  {% if r.indicators %}
+  <ul class="ind">
+    {% for i in r.indicators %}
+    <li>{{i}}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">No suspicious indicators found.</p>
+  {% endif %}
+  <p class="note">
+    This is a prediction based on learned patterns and cannot guarantee a
+    posting is genuine or fraudulent. Always verify the company independently
+    and never pay to get a job.
+  </p>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('analyze') }}">Check another</a>
+    <a class="btn ghost" href="{{ url_for('history_page') }}">View history</a>
+  </div>
+</div>
+{% endblock %}

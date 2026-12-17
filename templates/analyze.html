@@ -1,0 +1,39 @@
+{% extends 'base.html' %}{% block title %}Check a Job{% endblock %}{% block
+content %}
+<h1>Check a Job / Internship</h1>
+<form method="post" class="card wide" id="analyzeForm">
+  <div class="row">
+    <label>Job Title *<input name="title" required /></label
+    ><label>Company Name<input name="company" /></label>
+  </div>
+  <div class="row">
+    <label
+      >Salary / Stipend<input name="salary" placeholder="e.g. 15000/month"
+    /></label>
+    <label
+      >Type<select name="job_type">
+        <option>Job</option>
+        <option>Internship</option>
+        <option>Part-time</option>
+        <option>Work from home</option>
+      </select></label
+    >
+  </div>
+  <label
+    >Job Description * <small id="wc" class="muted">0 words</small
+    ><textarea name="description" id="desc" rows="8" required></textarea>
+  </label>
+  <label
+    >Requirements / Contact Details<textarea
+      name="requirements"
+      rows="4"
+    ></textarea>
+  </label>
+  <div class="actions">
+    <button class="btn" id="submitBtn">Analyse Posting</button
+    ><button type="button" class="btn ghost" id="sampleBtn">
+      Fill suspicious example
+    </button>
+  </div>
+</form>
+{% endblock %}
